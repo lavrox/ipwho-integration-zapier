@@ -1,0 +1,9 @@
+node_modules/
+build/
+.zapier/
+.env
+.env.*
+*.log
+*.key
+apikey.txt
+.DS_Store

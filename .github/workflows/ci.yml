@@ -1,0 +1,28 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run check
+      - name: Zapier structure check (offline)
+        run: npx zapier-platform validate --without-style
+      - name: Zapier publishing checks (asks Zapier's servers; advisory)
+        # The same checks Zapier runs before publishing. They need a network call to Zapier, so a
+        # Zapier outage must not block a PR; read the result in the log.
+        continue-on-error: true
+        run: npx zapier-platform validate --fail-for-publishing
+      - name: Production dependency audit
+        run: npm audit --omit=dev --audit-level=high

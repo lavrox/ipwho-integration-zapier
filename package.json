@@ -1,0 +1,29 @@
+{
+  "name": "ipwho-zapier-app",
+  "version": "0.1.0",
+  "description": "IPWho.org app for Zapier: look up one IP address or many at once with your IPWho.org API key.",
+  "license": "MIT",
+  "private": true,
+  "main": "index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:live": "node test/live.js",
+    "validate": "zapier validate",
+    "check": "node scripts/check.js"
+  },
+  "homepage": "https://www.ipwho.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lavrox/ipwho-zapier-app.git"
+  },
+  "dependencies": {
+    "zapier-platform-core": "19.4.0"
+  },
+  "devDependencies": {
+    "nock": "14.0.17",
+    "zapier-platform-cli": "19.4.0"
+  }
+}
