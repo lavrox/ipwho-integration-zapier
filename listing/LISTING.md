@@ -18,7 +18,7 @@ Text for the Developer Platform settings. Rules checked against Zapier's docs on
 >
 > Sign in with your IPWho.org API key. A free key (2,000 lookups a day) is available at https://www.ipwho.org/free-plan. Each address looked up counts as one lookup against your plan's daily quota.
 
-**Category:** Developer Tools (a suggestion: Saif picks from the list in the builder).
+**Category:** Developer Tools (a suggestion: pick from the list in the builder).
 
 **Homepage URL:** https://www.ipwho.org
 

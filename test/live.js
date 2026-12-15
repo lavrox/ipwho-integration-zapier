@@ -68,6 +68,18 @@ const ok = (label) => console.log(`ok  ${++checks}  ${label}`);
   assert.ok(b.results.every((r) => !('userAgent' in r) && !('success' in r)));
   ok(`bulk (list): found ${b.found}, failed ${b.failed} (${b.failures[0].message})`);
 
+  // 6b. Bulk with an IPv6 address (colons are URL-encoded in the path)
+  const b6 = await appTester(App.creates.lookup_ips.operation.perform, bundle(good.authData, { ips: ['2001:4860:4860::8888', '8.8.8.8'] }));
+  assert.equal(b6.found, 2, 'bulk IPv6 + IPv4 both found');
+  assert.ok(b6.results.some((r) => r.ip === '2001:4860:4860::8888'));
+  ok('bulk with an IPv6 address: 2 found');
+
+  // 6c. Bulk where every address is reserved: 200 with all rows failed
+  const allBad = await appTester(App.creates.lookup_ips.operation.perform, bundle(good.authData, { ips: ['10.0.0.1', '192.168.1.1'] }));
+  assert.equal(allBad.found, 0);
+  assert.equal(allBad.failed, 2);
+  ok('bulk of only reserved addresses: 0 found, 2 failed (no crash)');
+
   // 7. Bulk from one text blob
   const t = await appTester(App.creates.lookup_ips.operation.perform, bundle(good.authData, { ips: '8.8.8.8, 1.1.1.1\n8.8.4.4' }));
   assert.equal(t.found, 3);

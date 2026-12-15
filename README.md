@@ -7,7 +7,7 @@ The [IPWho.org](https://www.ipwho.org) app for [Zapier](https://zapier.com): loo
 | Step | Type | What it does |
 |---|---|---|
 | **Find IP Address Details** | Search | Looks up one IPv4 or IPv6 address (`GET /ip/{ip}`). A valid address the API has no data for (a private or reserved range) returns nothing, so the Zap can stop or carry on. |
-| **Look Up Multiple IP Addresses** | Action | Looks up up to 100 addresses in one call (`GET /bulk/{ips}`). Returns `total`, `found`, `failed`, a `results` list (one item per address) and a `failures` list (address and reason) so one bad address does not lose the rest. |
+| **Look Up Multiple IP Addresses** | Action | Looks up up to 100 addresses in one call (`GET /bulk/{ips}`). Returns `total` (addresses looked up, after repeats are removed), `found`, `failed`, a `results` list (one item per address) and a `failures` list (address and reason) so one bad address does not lose the rest. |
 
 **Sign-in:** an IPWho.org API key. A free key (2,000 lookups a day) is at <https://www.ipwho.org/free-plan>. The key is sent in the `X-API-Key` header, never in the URL.
 
@@ -41,7 +41,7 @@ The code: `index.js` (app, header middleware), `src/authentication.js`, `src/sea
 
 ## Publish
 
-Saif owns the Zapier developer account and submits the app. Steps, listing text and what Zapier needs from us: [docs/SUBMISSION.md](docs/SUBMISSION.md) and [listing/LISTING.md](listing/LISTING.md).
+The app is submitted from the IPWho.org Zapier developer account. Steps, listing text and what Zapier needs: [docs/SUBMISSION.md](docs/SUBMISSION.md) and [listing/LISTING.md](listing/LISTING.md).
 
 ## Licence
 

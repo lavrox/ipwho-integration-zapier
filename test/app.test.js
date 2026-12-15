@@ -78,6 +78,25 @@ test('auth test with a rejected key asks the user to reconnect, without echoing 
   });
 });
 
+test('a 401 that is not "invalid_api_key" is an ordinary error, not an expired connection', async () => {
+  nock(API).get('/ip/8.8.8.8').reply(401, { error: 'missing_api_key' });
+  await assert.rejects(appTester(App.authentication.test, bundle()), (err) => {
+    assert.equal(err.name, 'AppError');
+    assert.match(err.message, /rejected your API key/);
+    return true;
+  });
+  nock(API).get('/ip/8.8.8.8').reply(401, { error: 'invalid_api_key' });
+  await assert.rejects(appTester(App.authentication.test, bundle()), (err) => {
+    assert.equal(err.name, 'ExpiredAuthError');
+    return true;
+  });
+});
+
+test('403 gives a readable error', async () => {
+  nock(API).get('/ip/8.8.8.8').reply(403, 'Forbidden');
+  await assert.rejects(appTester(App.authentication.test, bundle()), /refused the request \(HTTP 403/);
+});
+
 // ---- single lookup -------------------------------------------------------------
 
 const single = App.searches.find_ip_location.operation.perform;

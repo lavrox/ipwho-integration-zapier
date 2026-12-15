@@ -73,10 +73,10 @@ const toRecord = (data) => {
   return record;
 };
 
-const throttled = (z, suffix = '') =>
+const throttled = (z, suffix = '', delay) =>
   new z.errors.ThrottledError(
     `Your IPWho.org plan's rate limit or daily quota was reached${suffix}. Zapier will retry the step; if it keeps failing, wait for the quota to reset or upgrade your plan.`,
-    60
+    delay || 60
   );
 
 /**
@@ -95,7 +95,7 @@ const callApi = async (z, path) => {
   } catch (err) {
     // Zapier turns HTTP 429 into a ThrottledError itself, before our status checks run.
     // Keep its retry behaviour but say what it means for IPWho.org.
-    if (err && err.name === 'ThrottledError') throw throttled(z);
+    if (err && err.name === 'ThrottledError') throw throttled(z, '', err.delay);
     throw err;
   }
   const status = response.status;
@@ -111,9 +111,12 @@ const callApi = async (z, path) => {
   const suffix = detail ? ` (${clip(detail)})` : '';
 
   if (status === 401) {
-    throw new z.errors.ExpiredAuthError(
-      `IPWho.org rejected your API key${suffix}. Reconnect IPWho.org in Zapier with a valid key from your IPWho.org dashboard.`
-    );
+    const message = `IPWho.org rejected your API key${suffix}. Check the key in your IPWho.org dashboard, then connect IPWho.org in Zapier again with it.`;
+    // Only a key the API says is invalid marks the connection as expired. Any other 401
+    // (for example a missing key, or a problem on the API side) is an ordinary error, so one
+    // API incident does not flag every user's connection.
+    if (body && body.error === 'invalid_api_key') throw new z.errors.ExpiredAuthError(message);
+    throw new z.errors.Error(message, 'Unauthorized', 401);
   }
   if (status === 403) {
     throw new z.errors.Error(

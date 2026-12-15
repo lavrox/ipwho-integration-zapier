@@ -23,7 +23,7 @@ const problems = [];
 const fail = (file, msg) => problems.push(`${file}: ${msg}`);
 
 // Text people read in Zapier: the app source and the listing copy.
-const appText = (f) => /^(src|index\.js|docs\/LISTING|listing\/)/.test(f) && !f.endsWith('.png');
+const appText = (f) => /^(src\/|index\.js|listing\/)/.test(f);
 
 for (const file of tracked) {
   const text = fs.readFileSync(path.join(root, file), 'utf8');
