@@ -17,7 +17,7 @@
   "homepage": "https://www.ipwho.org",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lavrox/ipwho-zapier-app.git"
+    "url": "git+https://github.com/lavrox/ipwho-integration-zapier.git"
   },
   "dependencies": {
     "zapier-platform-core": "19.4.0"
