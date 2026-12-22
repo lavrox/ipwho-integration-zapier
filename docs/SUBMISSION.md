@@ -16,7 +16,7 @@ How to test the app in Zapier and submit it for review. The Zapier rules below c
 
 1. **Set up.** Node 22:
    ```sh
-   git clone https://github.com/lavrox/ipwho-zapier-app.git && cd ipwho-zapier-app
+   git clone https://github.com/lavrox/ipwho-integration-zapier.git && cd ipwho-integration-zapier
    npm ci
    npx zapier-platform login
    ```

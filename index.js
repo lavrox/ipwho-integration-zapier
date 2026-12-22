@@ -12,7 +12,7 @@ const addAuthAndAgent = (request, z, bundle) => {
   request.headers = request.headers || {};
   if (apiKey) request.headers['X-API-Key'] = apiKey;
   request.headers['User-Agent'] =
-    `IPWho.org-Zapier/${version} (+https://github.com/lavrox/ipwho-zapier-app)`;
+    `IPWho.org-Zapier/${version} (+https://github.com/lavrox/ipwho-integration-zapier)`;
   request.headers.Accept = 'application/json';
   return request;
 };
